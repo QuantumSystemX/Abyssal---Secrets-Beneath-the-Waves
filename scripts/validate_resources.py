@@ -25,7 +25,6 @@ for path in RES.rglob("*.json"):
 java = (ROOT / "src/main/java/dev/quantum/abyssal/Abyssal.java").read_text(encoding="utf-8")
 registered_items = set(re.findall(r'item\("([^"]+)"', java))
 registered_blocks = set(re.findall(r'block\("([^"]+)"', java))
-registered_items |= registered_blocks  # block() also registers its BlockItem
 lang_path = ASSETS / "lang/en_us.json"
 lang = json.loads(lang_path.read_text(encoding="utf-8")) if lang_path.exists() else {}
 
@@ -41,7 +40,7 @@ for path, obj in parsed.items():
     if "/recipe/" in path.as_posix():
         result = obj.get("result", {})
         item_id = result.get("id", "")
-        if item_id.startswith("abyssal:") and item_id.split(":", 1)[1] not in registered_items:
+        if item_id.startswith("abyssal:") and item_id.split(":", 1)[1] not in (registered_items | registered_blocks):
             fail(f"Recipe result is not registered: {path.relative_to(ROOT)} -> {item_id}")
 
 # Structure -> template pool -> NBT references must resolve.

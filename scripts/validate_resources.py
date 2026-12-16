@@ -135,7 +135,7 @@ for name in sorted(registered_blocks):
         textures = parsed[model_path].get("textures", {})
         for texture in textures.values():
             if isinstance(texture, str) and texture.startswith("abyssal:block/"):
-                texture_path = ASSETS / "textures/block" / (texture.split(":", 1)[1] + ".png")
+                texture_path = ASSETS / "textures" / (texture.split(":", 1)[1] + ".png")
                 if not texture_path.exists():
                     fail(f"Missing block texture: {texture_path.relative_to(ROOT)}")
 

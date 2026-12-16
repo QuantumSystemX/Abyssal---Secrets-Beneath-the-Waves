@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Fast structural checks for ABYSSAL's data pack and resource files."""
+from pathlib import Path
+import json
+import re
+import sys
+import gzip
+
+ROOT = Path(__file__).resolve().parents[1]
+RES = ROOT / "src/main/resources"
+DATA = RES / "data/abyssal"
+ASSETS = RES / "assets/abyssal"
+errors = []
+
+def fail(message):
+    errors.append(message)
+
+parsed = {}
+for path in RES.rglob("*.json"):
+    try:
+        parsed[path] = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        fail(f"Invalid JSON: {path.relative_to(ROOT)}: {exc}")
+
+java = (ROOT / "src/main/java/dev/quantum/abyssal/Abyssal.java").read_text(encoding="utf-8")
+registered_items = set(re.findall(r'item\("([^"]+)"', java))
+registered_blocks = set(re.findall(r'block\("([^"]+)"', java))
+lang_path = ASSETS / "lang/en_us.json"
+lang = json.loads(lang_path.read_text(encoding="utf-8")) if lang_path.exists() else {}
+
+for item in sorted(registered_items):
+    if f"item.abyssal.{item}" not in lang:
+        fail(f"Missing English item translation: {item}")
+for block in sorted(registered_blocks):
+    if f"block.abyssal.{block}" not in lang:
+        fail(f"Missing English block translation: {block}")
+
+# Every custom crafting result must refer to a registered item.
+for path, obj in parsed.items():
+    if "/recipe/" in path.as_posix():
+        result = obj.get("result", {})
+        item_id = result.get("id", "")
+        if item_id.startswith("abyssal:") and item_id.split(":", 1)[1] not in registered_items:
+            fail(f"Recipe result is not registered: {path.relative_to(ROOT)} -> {item_id}")
+
+# Structure -> template pool -> NBT references must resolve.
+structure_path = DATA / "worldgen/structure/forgotten_sanctuary.json"
+if structure_path.exists():
+    structure = parsed.get(structure_path, {})
+    pool_id = structure.get("start_pool", "")
+    if pool_id.startswith("abyssal:"):
+        pool_path = DATA / "worldgen/template_pool" / (pool_id.split(":", 1)[1] + ".json")
+        if pool_path not in parsed:
+            fail(f"Missing structure start pool: {pool_path.relative_to(ROOT)}")
+        else:
+            pool = parsed[pool_path]
+            def scan_locations(value):
+                if isinstance(value, dict):
+                    location = value.get("location")
+                    if isinstance(location, str) and location.startswith("abyssal:"):
+                        nbt = DATA / "structure" / (location.split(":", 1)[1] + ".nbt")
+                        if not nbt.exists():
+                            fail(f"Missing structure NBT template: {nbt.relative_to(ROOT)}")
+                    for child in value.values():
+                        scan_locations(child)
+                elif isinstance(value, list):
+                    for child in value:
+                        scan_locations(child)
+            scan_locations(pool)
+
+# The structure's chest points at the registered loot table.
+nbt_path = DATA / "structure/forgotten_sanctuary.nbt"
+loot_path = DATA / "loot_table/chests/forgotten_sanctuary.json"
+if not nbt_path.exists() or not loot_path.exists():
+    fail("Forgotten Sanctuary NBT or chest loot table is missing.")
+else:
+    raw = gzip.decompress(nbt_path.read_bytes())
+    if b"abyssal:chests/forgotten_sanctuary" not in raw:
+        fail("Forgotten Sanctuary chest does not reference its loot table.")
+
+# Every mod advancement parent must resolve to another advancement.
+for path, obj in parsed.items():
+    if "/advancement/" in path.as_posix():
+        parent = obj.get("parent", "")
+        if parent.startswith("abyssal:"):
+            parent_path = DATA / "advancement" / (parent.split(":", 1)[1] + ".json")
+            if parent_path not in parsed:
+                fail(f"Missing advancement parent: {parent_path.relative_to(ROOT)}")
+
+# Required armor item model and equipment definitions.
+for name in ("diving_helmet", "diving_chestplate", "diving_leggings", "diving_boots"):
+    if not (ASSETS / f"items/{name}.json").exists():
+        fail(f"Missing item model definition: {name}")
+if not (ASSETS / "equipment/deep_diver.json").exists():
+    fail("Missing Deep Diver equipment asset.")
+
+fabric = json.loads((RES / "fabric.mod.json").read_text(encoding="utf-8"))
+for entrypoint in fabric.get("entrypoints", {}).get("main", []):
+    source = ROOT / "src/main/java" / (entrypoint.replace(".", "/") + ".java")
+    if not source.exists():
+        fail(f"Missing main entrypoint source: {entrypoint}")
+
+if errors:
+    print("ABYSSAL resource validation failed:")
+    for error in errors:
+        print(f" - {error}")
+    sys.exit(1)
+print(f"ABYSSAL resource validation passed: {len(parsed)} JSON files, {len(registered_items)} items, {len(registered_blocks)} blocks.")

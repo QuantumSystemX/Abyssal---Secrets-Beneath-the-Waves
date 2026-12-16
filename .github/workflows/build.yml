@@ -20,6 +20,9 @@ jobs:
           distribution: temurin
           java-version: "21"
 
+      - name: Validate data and resource references
+        run: python3 scripts/validate_resources.py
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -31,5 +34,5 @@ jobs:
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: abyssal-0.1.0
+          name: abyssal-0.2.0
           path: build/libs/*.jar

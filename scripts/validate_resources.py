@@ -108,11 +108,43 @@ for name in ("diving_helmet", "diving_chestplate", "diving_leggings", "diving_bo
         fail(f"Missing armor inventory model: {name}")
     if not (ASSETS / f"textures/item/{name}.png").exists():
         fail(f"Missing armor inventory texture: {name}")
+    else:
+        model = parsed.get(ASSETS / f"models/item/{name}.json", {})
+        layer = model.get("textures", {}).get("layer0")
+        if layer != f"abyssal:item/{name}":
+            fail(f"Armor inventory model points to wrong texture: {name}")
 if not (ASSETS / "equipment/deep_diver.json").exists():
     fail("Missing Deep Diver equipment asset.")
-for texture in ("deep_diver.png", "deep_diver_leggings.png"):
-    if not (ASSETS / "textures/models/armor" / texture).exists():
-        fail(f"Missing Deep Diver armor texture: {texture}")
+# Equipment layer textures must use the 1.21.11 equipment atlas directories.
+for texture in ("deep_diver.png",):
+    if not (ASSETS / "textures/entity/equipment/humanoid" / texture).exists():
+        fail(f"Missing humanoid equipment texture: {texture}")
+if not (ASSETS / "textures/entity/equipment/humanoid_leggings/deep_diver_leggings.png").exists():
+    fail("Missing humanoid_leggings equipment texture: deep_diver_leggings.png")
+
+# Every registered custom block must have a blockstate, block model and texture.
+for name in sorted(registered_blocks):
+    if not (ASSETS / f"blockstates/{name}.json").exists():
+        fail(f"Missing blockstate: {name}")
+    model_path = ASSETS / f"models/block/{name}.json"
+    if not model_path.exists():
+        fail(f"Missing block model: {name}")
+    elif model_path in parsed:
+        textures = parsed[model_path].get("textures", {})
+        for texture in textures.values():
+            if isinstance(texture, str) and texture.startswith("abyssal:block/"):
+                texture_path = ASSETS / "textures/block" / (texture.split(":", 1)[1] + ".png")
+                if not texture_path.exists():
+                    fail(f"Missing block texture: {texture_path.relative_to(ROOT)}")
+
+# The custom dimension datapack entry must exist and have a generator.
+dimension_path = DATA / "dimension/the_abyss.json"
+if dimension_path not in parsed:
+    fail("Missing custom dimension: abyssal:the_abyss")
+else:
+    dimension = parsed[dimension_path]
+    if not isinstance(dimension.get("type"), str) or not isinstance(dimension.get("generator"), dict):
+        fail("Invalid custom dimension definition: abyssal:the_abyss")
 
 fabric = json.loads((RES / "fabric.mod.json").read_text(encoding="utf-8"))
 for entrypoint in fabric.get("entrypoints", {}).get("main", []):

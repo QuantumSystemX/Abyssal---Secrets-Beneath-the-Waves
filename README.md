@@ -23,3 +23,24 @@ There is not yet a survival portal or custom biome for the dimension. The dimens
 
 ## Build
 Run `./gradlew build` (Windows: `gradlew.bat build`). The output JAR is in `build/libs/`.
+
+## Quick in-game checks (after installing the newest JAR and restarting Minecraft)
+
+Give yourself the new blocks and equipment:
+```mcfunction
+/give @s abyssal:abyssal_stone
+/give @s abyssal:abyssal_crystal_ore
+/give @s abyssal:luminous_prismarine
+/give @s abyssal:pressure_vent
+/give @s abyssal:diving_helmet
+/give @s abyssal:diving_chestplate
+/give @s abyssal:diving_leggings
+/give @s abyssal:diving_boots
+```
+
+Enter the test dimension (operator/cheats required):
+```mcfunction
+/execute in abyssal:the_abyss run tp @s 0 100 0
+```
+
+The current dimension is a test dimension using vanilla Overworld terrain/biomes. It does not yet have a survival portal or unique biome.

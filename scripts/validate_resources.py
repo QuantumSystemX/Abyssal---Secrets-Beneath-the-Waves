@@ -104,6 +104,10 @@ for path, obj in parsed.items():
 for name in ("diving_helmet", "diving_chestplate", "diving_leggings", "diving_boots"):
     if not (ASSETS / f"items/{name}.json").exists():
         fail(f"Missing item model definition: {name}")
+    if not (ASSETS / f"models/item/{name}.json").exists():
+        fail(f"Missing armor inventory model: {name}")
+    if not (ASSETS / f"textures/item/{name}.png").exists():
+        fail(f"Missing armor inventory texture: {name}")
 if not (ASSETS / "equipment/deep_diver.json").exists():
     fail("Missing Deep Diver equipment asset.")
 for texture in ("deep_diver.png", "deep_diver_leggings.png"):

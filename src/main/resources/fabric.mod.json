@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "abyssal",
+  "version": "${version}",
+  "name": "ABYSSAL",
+  "description": "Secrets Beneath the Waves. Explore the unknown depths of the Minecraft oceans.",
+  "authors": ["QuantumSystemX"],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.quantum.abyssal.Abyssal"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

@@ -115,6 +115,8 @@ for name in ("diving_helmet", "diving_chestplate", "diving_leggings", "diving_bo
             fail(f"Armor inventory model points to wrong texture: {name}")
 if not (ASSETS / "equipment/deep_diver.json").exists():
     fail("Missing Deep Diver equipment asset.")
+if not (ASSETS / "textures/entity/equipment/humanoid_leggings/deep_diver_leggings.png").exists():
+    fail("Missing Deep Diver leggings equipment texture.")
 # Equipment layer textures must use the 1.21.11 equipment atlas directories.
 for texture in ("deep_diver.png",):
     if not (ASSETS / "textures/entity/equipment/humanoid" / texture).exists():

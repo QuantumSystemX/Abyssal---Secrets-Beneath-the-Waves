@@ -34,5 +34,5 @@ jobs:
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: abyssal-0.2.0
+          name: abyssal-0.3.0
           path: build/libs/*.jar

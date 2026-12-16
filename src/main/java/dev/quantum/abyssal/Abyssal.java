@@ -54,6 +54,10 @@ public final class Abyssal implements ModInitializer {
   Item compass=item("echo_compass",Item::new,new Item.Properties().stacksTo(1));
   Item tonic=item("deepwater_tonic",Item::new,new Item.Properties().stacksTo(16).component(DataComponents.CONSUMABLE,
    Consumables.defaultDrink().onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.WATER_BREATHING,1800,0),1.0F)).build()));
+  Item divingHelmet=item("diving_helmet",Item::new,new Item.Properties().humanoidArmor(AbyssalArmorMaterial.INSTANCE,ArmorType.HELMET).durability(ArmorType.HELMET.getDurability(AbyssalArmorMaterial.BASE_DURABILITY)));
+  Item divingChestplate=item("diving_chestplate",Item::new,new Item.Properties().humanoidArmor(AbyssalArmorMaterial.INSTANCE,ArmorType.CHESTPLATE).durability(ArmorType.CHESTPLATE.getDurability(AbyssalArmorMaterial.BASE_DURABILITY)));
+  Item divingLeggings=item("diving_leggings",Item::new,new Item.Properties().humanoidArmor(AbyssalArmorMaterial.INSTANCE,ArmorType.LEGGINGS).durability(ArmorType.LEGGINGS.getDurability(AbyssalArmorMaterial.BASE_DURABILITY)));
+  Item divingBoots=item("diving_boots",Item::new,new Item.Properties().humanoidArmor(AbyssalArmorMaterial.INSTANCE,ArmorType.BOOTS).durability(ArmorType.BOOTS.getDurability(AbyssalArmorMaterial.BASE_DURABILITY)));
   Block stone=block("abyssal_stone",BlockBehaviour.Properties.of().strength(3F,6F).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE));
   Block ore=block("abyssal_crystal_ore",BlockBehaviour.Properties.of().strength(4F,6F).requiresCorrectToolForDrops().sound(SoundType.AMETHYST));
   Block prismarine=block("luminous_prismarine",BlockBehaviour.Properties.of().strength(2F,6F).lightLevel(s->9).sound(SoundType.AMETHYST));

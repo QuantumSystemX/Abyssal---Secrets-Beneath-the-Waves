@@ -25,6 +25,7 @@ for path in RES.rglob("*.json"):
 java = (ROOT / "src/main/java/dev/quantum/abyssal/Abyssal.java").read_text(encoding="utf-8")
 registered_items = set(re.findall(r'item\("([^"]+)"', java))
 registered_blocks = set(re.findall(r'block\("([^"]+)"', java))
+registered_items |= registered_blocks  # block() also registers its BlockItem
 lang_path = ASSETS / "lang/en_us.json"
 lang = json.loads(lang_path.read_text(encoding="utf-8")) if lang_path.exists() else {}
 

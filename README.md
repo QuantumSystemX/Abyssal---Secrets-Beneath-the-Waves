@@ -11,7 +11,7 @@ An ocean-expedition and deep-sea survival content mod for Minecraft Java Edition
 ## Included gameplay
 - New resources: Abyssal Shards, Abyssal Pearls, Biolume Gel and Pressure Crystals.
 - New blocks: Abyssal Stone, Abyssal Crystal Ore, Luminous Prismarine and Pressure Vents.
-- Abyssal Crystal Ore is added to deep-ocean underground generation.
+- Abyssal Crystal Ore, Abyssal Stone, Luminous Prismarine and Pressure Vents are added to deep-ocean underground generation.
 - Deepwater Tonic grants Water Breathing for 90 seconds, plus short Conduit Power and Dolphin's Grace effects.
 - Deep-water pressure strain below Y=-40 applies Mining Fatigue and Slowness unless the full Deep Diver set is worn.
 - A craftable Deep Diver armor set. Wearing the complete set underwater refreshes Water Breathing, Conduit Power and Dolphin's Grace.

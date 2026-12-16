@@ -81,9 +81,15 @@ public final class Abyssal implements ModInitializer {
     refresh(player,MobEffects.SLOWNESS);
    }
   }});
-  ResourceKey<PlacedFeature> key=ResourceKey.create(Registries.PLACED_FEATURE,Identifier.fromNamespaceAndPath(MOD_ID,"abyssal_crystal_ore"));
-  BiomeModifications.addFeature(BiomeSelectors.tag(BiomeTags.IS_DEEP_OCEAN),GenerationStep.Decoration.UNDERGROUND_ORES,key);
+  addOceanFeature("abyssal_crystal_ore");
+  addOceanFeature("abyssal_stone");
+  addOceanFeature("luminous_prismarine");
+  addOceanFeature("pressure_vent");
   LOGGER.info("ABYSSAL content registered. The deep ocean is calling...");
+ }
+ private static void addOceanFeature(String name){
+  ResourceKey<PlacedFeature> key=ResourceKey.create(Registries.PLACED_FEATURE,Identifier.fromNamespaceAndPath(MOD_ID,name));
+  BiomeModifications.addFeature(BiomeSelectors.tag(BiomeTags.IS_DEEP_OCEAN),GenerationStep.Decoration.UNDERGROUND_ORES,key);
  }
  private static void refresh(ServerPlayer player,net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect){
   MobEffectInstance current=player.getEffect(effect);

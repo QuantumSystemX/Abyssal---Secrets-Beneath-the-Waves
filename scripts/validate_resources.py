@@ -68,6 +68,19 @@ if structure_path.exists():
                         scan_locations(child)
             scan_locations(pool)
 
+# Every feature registered for deep-ocean generation has placed/configured data.
+for feature in re.findall(r'addOceanFeature\("([^"]+)"\)', java):
+    placed = DATA / "worldgen/placed_feature" / f"{feature}.json"
+    if placed not in parsed:
+        fail(f"Missing placed feature registered in Java: {feature}")
+for path, obj in parsed.items():
+    if "/placed_feature/" in path.as_posix():
+        feature = obj.get("feature", "")
+        if feature.startswith("abyssal:"):
+            configured = DATA / "worldgen/configured_feature" / (feature.split(":", 1)[1] + ".json")
+            if configured not in parsed:
+                fail(f"Missing configured feature: {configured.relative_to(ROOT)}")
+
 # The structure's chest points at the registered loot table.
 nbt_path = DATA / "structure/forgotten_sanctuary.nbt"
 loot_path = DATA / "loot_table/chests/forgotten_sanctuary.json"

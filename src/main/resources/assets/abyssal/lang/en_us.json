@@ -22,5 +22,7 @@
   "advancements.abyssal.sanctuary_explorer.title": "The Sunken Sanctuary",
   "advancements.abyssal.sanctuary_explorer.description": "Find the Forgotten Sanctuary beneath a deep ocean.",
   "item.abyssal.echo_compass.found": "Echo signal detected: X=%1$s Y=%2$s Z=%3$s",
-  "item.abyssal.echo_compass.not_found": "No Forgotten Sanctuary detected nearby."
+  "item.abyssal.echo_compass.not_found": "No Forgotten Sanctuary detected nearby.",
+  "advancements.abyssal.defeat_watcher.title": "Silence the Abyss",
+  "advancements.abyssal.defeat_watcher.description": "Defeat the Abyssal Watcher in the Forgotten Sanctuary."
 }

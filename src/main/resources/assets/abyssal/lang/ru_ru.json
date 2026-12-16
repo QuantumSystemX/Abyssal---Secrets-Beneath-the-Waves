@@ -22,5 +22,7 @@
   "advancements.abyssal.sanctuary_explorer.title": "Затонувшее святилище",
   "advancements.abyssal.sanctuary_explorer.description": "Найдите Забытое святилище в глубоком океане.",
   "item.abyssal.echo_compass.found": "Сигнал эха обнаружен: X=%1$s Y=%2$s Z=%3$s",
-  "item.abyssal.echo_compass.not_found": "Поблизости не обнаружено Забытого святилища."
+  "item.abyssal.echo_compass.not_found": "Поблизости не обнаружено Забытого святилища.",
+  "advancements.abyssal.defeat_watcher.title": "Тишина бездны",
+  "advancements.abyssal.defeat_watcher.description": "Победите Стража бездны в Забытому святилище."
 }

@@ -106,6 +106,9 @@ for name in ("diving_helmet", "diving_chestplate", "diving_leggings", "diving_bo
         fail(f"Missing item model definition: {name}")
 if not (ASSETS / "equipment/deep_diver.json").exists():
     fail("Missing Deep Diver equipment asset.")
+for texture in ("deep_diver.png", "deep_diver_leggings.png"):
+    if not (ASSETS / "textures/models/armor" / texture).exists():
+        fail(f"Missing Deep Diver armor texture: {texture}")
 
 fabric = json.loads((RES / "fabric.mod.json").read_text(encoding="utf-8"))
 for entrypoint in fabric.get("entrypoints", {}).get("main", []):

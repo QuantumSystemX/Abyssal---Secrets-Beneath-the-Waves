@@ -1,1 +1,14 @@
-{"layers":{"humanoid":[{"texture":"minecraft:iron"}],"humanoid_leggings":[{"texture":"minecraft:iron"}]}}
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "abyssal:deep_diver"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "abyssal:deep_diver_leggings"
+      }
+    ]
+  }
+}

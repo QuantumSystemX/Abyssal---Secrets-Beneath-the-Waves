@@ -140,14 +140,42 @@ for name in sorted(registered_blocks):
                 if not texture_path.exists():
                     fail(f"Missing block texture: {texture_path.relative_to(ROOT)}")
 
-# The custom dimension datapack entry must exist and have a generator.
+# The custom dimension must point at its own registered terrain settings and biome.
 dimension_path = DATA / "dimension/the_abyss.json"
+biome_path = DATA / "worldgen/biome/abyssal_depths.json"
+noise_path = DATA / "worldgen/noise_settings/abyssal_ocean.json"
+biome_tag_path = RES / "data/minecraft/tags/worldgen/biome/is_deep_ocean.json"
 if dimension_path not in parsed:
     fail("Missing custom dimension: abyssal:the_abyss")
 else:
     dimension = parsed[dimension_path]
-    if not isinstance(dimension.get("type"), str) or not isinstance(dimension.get("generator"), dict):
-        fail("Invalid custom dimension definition: abyssal:the_abyss")
+    generator = dimension.get("generator", {})
+    if dimension.get("type") != "minecraft:overworld" or generator.get("type") != "minecraft:noise":
+        fail("Invalid custom dimension type or generator: abyssal:the_abyss")
+    if generator.get("settings") != "abyssal:abyssal_ocean":
+        fail("The Abyss dimension is not using abyssal:abyssal_ocean noise settings.")
+    biome_source = generator.get("biome_source", {})
+    if biome_source.get("type") != "minecraft:fixed" or biome_source.get("biome") != "abyssal:abyssal_depths":
+        fail("The Abyss dimension is not using its custom fixed biome.")
+if biome_path not in parsed:
+    fail("Missing custom biome: abyssal:abyssal_depths")
+else:
+    biome = parsed[biome_path]
+    effects = biome.get("effects", {})
+    if effects.get("fog_color") != 1250067 or effects.get("water_fog_color") != 197379:
+        fail("The Abyss biome is missing its deep-ocean fog palette.")
+if noise_path not in parsed:
+    fail("Missing custom terrain settings: abyssal:abyssal_ocean")
+else:
+    noise = parsed[noise_path]
+    if noise.get("default_block", {}).get("Name") != "abyssal:abyssal_stone":
+        fail("Abyss terrain must generate from abyssal:abyssal_stone.")
+    if noise.get("default_fluid", {}).get("Name") != "minecraft:water" or noise.get("sea_level") != 120:
+        fail("Abyss terrain must be water-filled with the intended sea level.")
+    if "final_density" not in noise.get("noise_router", {}):
+        fail("Abyss terrain settings are missing final_density.")
+if biome_tag_path not in parsed or "abyssal:abyssal_depths" not in parsed.get(biome_tag_path, {}).get("values", []):
+    fail("The custom Abyss biome must be tagged as a deep ocean for its features and structures.")
 
 
 # Validate PNG signatures and dimensions so broken image payloads cannot pass CI.

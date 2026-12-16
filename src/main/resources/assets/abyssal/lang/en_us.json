@@ -1,12 +1,1 @@
-{
-  "item.abyssal.abyssal_shard": "Abyssal Shard",
-  "item.abyssal.abyssal_pearl": "Abyssal Pearl",
-  "item.abyssal.biolume_gel": "Biolume Gel",
-  "item.abyssal.pressure_crystal": "Pressure Crystal",
-  "item.abyssal.echo_compass": "Echo Compass",
-  "item.abyssal.deepwater_tonic": "Deepwater Tonic",
-  "block.abyssal.abyssal_stone": "Abyssal Stone",
-  "block.abyssal.abyssal_crystal_ore": "Abyssal Crystal Ore",
-  "block.abyssal.luminous_prismarine": "Luminous Prismarine",
-  "block.abyssal.pressure_vent": "Pressure Vent"
-}
+{"item.abyssal.abyssal_shard":"Abyssal Shard","item.abyssal.abyssal_pearl":"Abyssal Pearl","item.abyssal.biolume_gel":"Biolume Gel","item.abyssal.pressure_crystal":"Pressure Crystal","item.abyssal.echo_compass":"Echo Compass","item.abyssal.deepwater_tonic":"Deepwater Tonic","item.abyssal.diving_helmet":"Deep Diver Helmet","item.abyssal.diving_chestplate":"Deep Diver Chestplate","item.abyssal.diving_leggings":"Deep Diver Leggings","item.abyssal.diving_boots":"Deep Diver Boots","block.abyssal.abyssal_stone":"Abyssal Stone","block.abyssal.abyssal_crystal_ore":"Abyssal Crystal Ore","block.abyssal.luminous_prismarine":"Luminous Prismarine","block.abyssal.pressure_vent":"Pressure Vent","advancements.abyssal.into_the_depths.title":"Into the Depths","advancements.abyssal.into_the_depths.description":"Find your first Abyssal Shard.","advancements.abyssal.forgotten_sanctuary.title":"A Forgotten Secret","advancements.abyssal.forgotten_sanctuary.description":"Discover an Abyssal Pearl.","advancements.abyssal.deep_diver.title":"Deep Diver","advancements.abyssal.deep_diver.description":"Assemble the complete Deep Diver armor set.","advancements.abyssal.sanctuary_explorer.title":"The Sunken Sanctuary","advancements.abyssal.sanctuary_explorer.description":"Find the Forgotten Sanctuary beneath a deep ocean."}

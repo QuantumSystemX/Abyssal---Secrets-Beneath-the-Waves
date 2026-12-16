@@ -1,12 +1,1 @@
-{
-  "item.abyssal.abyssal_shard": "Осколок бездны",
-  "item.abyssal.abyssal_pearl": "Жемчужина бездны",
-  "item.abyssal.biolume_gel": "Биолюминесцентный гель",
-  "item.abyssal.pressure_crystal": "Кристалл давления",
-  "item.abyssal.echo_compass": "Компас эха",
-  "item.abyssal.deepwater_tonic": "Глубинный тоник",
-  "block.abyssal.abyssal_stone": "Камень бездны",
-  "block.abyssal.abyssal_crystal_ore": "Руда кристаллов бездны",
-  "block.abyssal.luminous_prismarine": "Светящийся призмарин",
-  "block.abyssal.pressure_vent": "Вентиль давления"
-}
+{"item.abyssal.abyssal_shard":"Осколок бездны","item.abyssal.abyssal_pearl":"Жемчужина бездны","item.abyssal.biolume_gel":"Биолюминесцентный гель","item.abyssal.pressure_crystal":"Кристалл давления","item.abyssal.echo_compass":"Компас эха","item.abyssal.deepwater_tonic":"Глубинный тоник","item.abyssal.diving_helmet":"Шлем глубоководника","item.abyssal.diving_chestplate":"Нагрудник глубоководника","item.abyssal.diving_leggings":"Поножи глубоководника","item.abyssal.diving_boots":"Ботинки глубоководника","block.abyssal.abyssal_stone":"Камень бездны","block.abyssal.abyssal_crystal_ore":"Руда кристаллов бездны","block.abyssal.luminous_prismarine":"Светящийся призмарин","block.abyssal.pressure_vent":"Вентиль давления","advancements.abyssal.into_the_depths.title":"В глубины","advancements.abyssal.into_the_depths.description":"Найдите первый осколок бездны.","advancements.abyssal.forgotten_sanctuary.title":"Забытая тайна","advancements.abyssal.forgotten_sanctuary.description":"Обнаружьте жемчужину бездны.","advancements.abyssal.deep_diver.title":"Покоритель глубин","advancements.abyssal.deep_diver.description":"Соберите полный комплект брони глубоководника.","advancements.abyssal.sanctuary_explorer.title":"Затонувшее святилище","advancements.abyssal.sanctuary_explorer.description":"Найдите Забытое святилище в глубоком океане."}

@@ -30,7 +30,6 @@ import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 public final class Abyssal implements ModInitializer {
  public static final String MOD_ID="abyssal";
  public static final Logger LOGGER=LoggerFactory.getLogger(MOD_ID);
@@ -51,33 +50,34 @@ public final class Abyssal implements ModInitializer {
   Item pearl=item("abyssal_pearl",Item::new,new Item.Properties().rarity(Rarity.UNCOMMON));
   Item gel=item("biolume_gel",Item::new,new Item.Properties());
   Item crystal=item("pressure_crystal",Item::new,new Item.Properties().rarity(Rarity.RARE));
-  Item compass=item("echo_compass",Item::new,new Item.Properties().stacksTo(1));
+  Item compass=item("echo_compass",Item::new,new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
   Item tonic=item("deepwater_tonic",Item::new,new Item.Properties().stacksTo(16).component(DataComponents.CONSUMABLE,
-   Consumables.defaultDrink().onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.WATER_BREATHING,1800,0),1.0F)).build()));
-  Item divingHelmet=item("diving_helmet",Item::new,new Item.Properties().humanoidArmor(AbyssalArmorMaterial.INSTANCE,ArmorType.HELMET).durability(ArmorType.HELMET.getDurability(AbyssalArmorMaterial.BASE_DURABILITY)));
-  Item divingChestplate=item("diving_chestplate",Item::new,new Item.Properties().humanoidArmor(AbyssalArmorMaterial.INSTANCE,ArmorType.CHESTPLATE).durability(ArmorType.CHESTPLATE.getDurability(AbyssalArmorMaterial.BASE_DURABILITY)));
-  Item divingLeggings=item("diving_leggings",Item::new,new Item.Properties().humanoidArmor(AbyssalArmorMaterial.INSTANCE,ArmorType.LEGGINGS).durability(ArmorType.LEGGINGS.getDurability(AbyssalArmorMaterial.BASE_DURABILITY)));
-  Item divingBoots=item("diving_boots",Item::new,new Item.Properties().humanoidArmor(AbyssalArmorMaterial.INSTANCE,ArmorType.BOOTS).durability(ArmorType.BOOTS.getDurability(AbyssalArmorMaterial.BASE_DURABILITY)));
+   Consumables.defaultDrink()
+    .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.WATER_BREATHING,1800,0),1.0F))
+    .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.CONDUIT_POWER,600,0),1.0F))
+    .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE,600,0),1.0F)).build()));
+  Item helmet=item("diving_helmet",Item::new,new Item.Properties().humanoidArmor(AbyssalArmorMaterial.INSTANCE,ArmorType.HELMET).durability(ArmorType.HELMET.getDurability(AbyssalArmorMaterial.BASE_DURABILITY)));
+  Item chest=item("diving_chestplate",Item::new,new Item.Properties().humanoidArmor(AbyssalArmorMaterial.INSTANCE,ArmorType.CHESTPLATE).durability(ArmorType.CHESTPLATE.getDurability(AbyssalArmorMaterial.BASE_DURABILITY)));
+  Item legs=item("diving_leggings",Item::new,new Item.Properties().humanoidArmor(AbyssalArmorMaterial.INSTANCE,ArmorType.LEGGINGS).durability(ArmorType.LEGGINGS.getDurability(AbyssalArmorMaterial.BASE_DURABILITY)));
+  Item boots=item("diving_boots",Item::new,new Item.Properties().humanoidArmor(AbyssalArmorMaterial.INSTANCE,ArmorType.BOOTS).durability(ArmorType.BOOTS.getDurability(AbyssalArmorMaterial.BASE_DURABILITY)));
   Block stone=block("abyssal_stone",BlockBehaviour.Properties.of().strength(3F,6F).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE));
   Block ore=block("abyssal_crystal_ore",BlockBehaviour.Properties.of().strength(4F,6F).requiresCorrectToolForDrops().sound(SoundType.AMETHYST));
   Block prismarine=block("luminous_prismarine",BlockBehaviour.Properties.of().strength(2F,6F).lightLevel(s->9).sound(SoundType.AMETHYST));
   Block vent=block("pressure_vent",BlockBehaviour.Properties.of().strength(3.5F,6F).requiresCorrectToolForDrops().sound(SoundType.BASALT));
   ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(e->{e.accept(shard);e.accept(pearl);e.accept(gel);e.accept(crystal);e.accept(compass);e.accept(tonic);});
   ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(e->{e.accept(stone);e.accept(ore);e.accept(prismarine);e.accept(vent);});
-  ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(e->{e.accept(divingHelmet);e.accept(divingChestplate);e.accept(divingLeggings);e.accept(divingBoots);});
-  ServerTickEvents.END_WORLD_TICK.register(world -> {
-   for(ServerPlayer player:world.players()){
-    if(player.isInWater() && player.getItemBySlot(EquipmentSlot.HEAD).is(divingHelmet)
-      && player.getItemBySlot(EquipmentSlot.CHEST).is(divingChestplate)
-      && player.getItemBySlot(EquipmentSlot.LEGS).is(divingLeggings)
-      && player.getItemBySlot(EquipmentSlot.FEET).is(divingBoots)){
-     MobEffectInstance breathing=player.getEffect(MobEffects.WATER_BREATHING);
-     if(breathing==null || breathing.getDuration()<100) player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING,220,0));
-    }
+  ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(e->{e.accept(helmet);e.accept(chest);e.accept(legs);e.accept(boots);});
+  ServerTickEvents.END_WORLD_TICK.register(world->{for(ServerPlayer player:world.players()){
+   if(player.isInWater()&&player.getItemBySlot(EquipmentSlot.HEAD).is(helmet)&&player.getItemBySlot(EquipmentSlot.CHEST).is(chest)&&player.getItemBySlot(EquipmentSlot.LEGS).is(legs)&&player.getItemBySlot(EquipmentSlot.FEET).is(boots)){
+    refresh(player,MobEffects.WATER_BREATHING);refresh(player,MobEffects.CONDUIT_POWER);refresh(player,MobEffects.DOLPHINS_GRACE);
    }
-  });
+  }});
   ResourceKey<PlacedFeature> key=ResourceKey.create(Registries.PLACED_FEATURE,Identifier.fromNamespaceAndPath(MOD_ID,"abyssal_crystal_ore"));
   BiomeModifications.addFeature(BiomeSelectors.tag(BiomeTags.IS_DEEP_OCEAN),GenerationStep.Decoration.UNDERGROUND_ORES,key);
   LOGGER.info("ABYSSAL content registered. The deep ocean is calling...");
+ }
+ private static void refresh(ServerPlayer player,net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect){
+  MobEffectInstance current=player.getEffect(effect);
+  if(current==null||current.getDuration()<100)player.addEffect(new MobEffectInstance(effect,220,0));
  }
 }

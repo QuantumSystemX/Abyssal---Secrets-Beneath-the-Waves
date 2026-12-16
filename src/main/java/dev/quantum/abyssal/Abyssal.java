@@ -1,6 +1,10 @@
 package dev.quantum.abyssal;
 import java.util.function.Function;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
@@ -56,6 +60,18 @@ public final class Abyssal implements ModInitializer {
   Block vent=block("pressure_vent",BlockBehaviour.Properties.of().strength(3.5F,6F).requiresCorrectToolForDrops().sound(SoundType.BASALT));
   ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(e->{e.accept(shard);e.accept(pearl);e.accept(gel);e.accept(crystal);e.accept(compass);e.accept(tonic);});
   ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(e->{e.accept(stone);e.accept(ore);e.accept(prismarine);e.accept(vent);});
+  ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(e->{e.accept(divingHelmet);e.accept(divingChestplate);e.accept(divingLeggings);e.accept(divingBoots);});
+  ServerTickEvents.END_WORLD_TICK.register(world -> {
+   for(ServerPlayer player:world.players()){
+    if(player.isInWater() && player.getItemBySlot(EquipmentSlot.HEAD).is(divingHelmet)
+      && player.getItemBySlot(EquipmentSlot.CHEST).is(divingChestplate)
+      && player.getItemBySlot(EquipmentSlot.LEGS).is(divingLeggings)
+      && player.getItemBySlot(EquipmentSlot.FEET).is(divingBoots)){
+     MobEffectInstance breathing=player.getEffect(MobEffects.WATER_BREATHING);
+     if(breathing==null || breathing.getDuration()<100) player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING,220,0));
+    }
+   }
+  });
   ResourceKey<PlacedFeature> key=ResourceKey.create(Registries.PLACED_FEATURE,Identifier.fromNamespaceAndPath(MOD_ID,"abyssal_crystal_ore"));
   BiomeModifications.addFeature(BiomeSelectors.tag(BiomeTags.IS_DEEP_OCEAN),GenerationStep.Decoration.UNDERGROUND_ORES,key);
   LOGGER.info("ABYSSAL content registered. The deep ocean is calling...");

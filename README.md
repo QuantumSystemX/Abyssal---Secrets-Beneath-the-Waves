@@ -13,8 +13,10 @@ An ocean-expedition and deep-sea survival content mod for Minecraft Java Edition
 - New blocks: Abyssal Stone, Abyssal Crystal Ore, Luminous Prismarine and Pressure Vents.
 - Abyssal Crystal Ore is added to deep-ocean underground generation.
 - Deepwater Tonic grants Water Breathing for 90 seconds, plus short Conduit Power and Dolphin's Grace effects.
+- Deep-water pressure strain below Y=-40 applies Mining Fatigue and Slowness unless the full Deep Diver set is worn.
 - A craftable Deep Diver armor set. Wearing the complete set underwater refreshes Water Breathing, Conduit Power and Dolphin's Grace.
-- The Forgotten Sanctuary jigsaw structure is configured for deep oceans, with guardian and drowned encounters.
+- The Echo Compass scans for the nearest Forgotten Sanctuary within a 16-chunk search radius and reports its coordinates.
+- The Forgotten Sanctuary jigsaw structure is configured for deep oceans, with an named Abyssal Watcher guardian and drowned encounters.
 - A sanctuary treasure loot table, crafting recipes, repair tag and exploration/gear advancements.
 - English and Russian translations, item definitions, block/item assets and an automated GitHub Actions build.
 

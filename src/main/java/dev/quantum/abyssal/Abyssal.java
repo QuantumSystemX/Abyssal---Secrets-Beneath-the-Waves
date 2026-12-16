@@ -68,8 +68,17 @@ public final class Abyssal implements ModInitializer {
   ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(e->{e.accept(stone);e.accept(ore);e.accept(prismarine);e.accept(vent);});
   ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(e->{e.accept(helmet);e.accept(chest);e.accept(legs);e.accept(boots);});
   ServerTickEvents.END_WORLD_TICK.register(world->{for(ServerPlayer player:world.players()){
-   if(player.isInWater()&&player.getItemBySlot(EquipmentSlot.HEAD).is(helmet)&&player.getItemBySlot(EquipmentSlot.CHEST).is(chest)&&player.getItemBySlot(EquipmentSlot.LEGS).is(legs)&&player.getItemBySlot(EquipmentSlot.FEET).is(boots)){
-    refresh(player,MobEffects.WATER_BREATHING);refresh(player,MobEffects.CONDUIT_POWER);refresh(player,MobEffects.DOLPHINS_GRACE);
+   boolean fullSet=player.getItemBySlot(EquipmentSlot.HEAD).is(helmet)
+    &&player.getItemBySlot(EquipmentSlot.CHEST).is(chest)
+    &&player.getItemBySlot(EquipmentSlot.LEGS).is(legs)
+    &&player.getItemBySlot(EquipmentSlot.FEET).is(boots);
+   if(player.isInWater()&&fullSet){
+    refresh(player,MobEffects.WATER_BREATHING);
+    refresh(player,MobEffects.CONDUIT_POWER);
+    refresh(player,MobEffects.DOLPHINS_GRACE);
+   }else if(player.isInWater()&&player.getY()<-40){
+    refresh(player,MobEffects.MINING_FATIGUE);
+    refresh(player,MobEffects.SLOWNESS);
    }
   }});
   ResourceKey<PlacedFeature> key=ResourceKey.create(Registries.PLACED_FEATURE,Identifier.fromNamespaceAndPath(MOD_ID,"abyssal_crystal_ore"));

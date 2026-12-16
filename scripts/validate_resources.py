@@ -161,6 +161,8 @@ if biome_path not in parsed:
     fail("Missing custom biome: abyssal:abyssal_depths")
 else:
     biome = parsed[biome_path]
+    if not isinstance(biome.get("carvers"), list):
+        fail("Biome carvers must be a direct list in Minecraft 1.21.11.")
     effects = biome.get("effects", {})
     if effects.get("fog_color") != 1250067 or effects.get("water_fog_color") != 197379:
         fail("The Abyss biome is missing its deep-ocean fog palette.")

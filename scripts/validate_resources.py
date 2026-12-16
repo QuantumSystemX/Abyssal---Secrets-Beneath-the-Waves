@@ -154,7 +154,7 @@ else:
 for png_path in ASSETS.rglob("*.png"):
     try:
         raw = png_path.read_bytes()
-        if len(raw) < 24 or raw[:8] != b"\\x89PNG\\r\\n\\x1a\\n":
+        if len(raw) < 24 or raw[:8] != b"\x89PNG\r\n\x1a\n":
             fail(f"Invalid PNG file: {png_path.relative_to(ROOT)}")
             continue
         width, height = struct.unpack(">II", raw[16:24])
@@ -167,7 +167,7 @@ for name in ("diving_helmet", "diving_chestplate", "diving_leggings", "diving_bo
     png_path = ASSETS / f"textures/item/{name}.png"
     if png_path.exists():
         raw = png_path.read_bytes()
-        if len(raw) >= 24 and raw[:8] == b"\\x89PNG\\r\\n\\x1a\\n":
+        if len(raw) >= 24 and raw[:8] == b"\x89PNG\r\n\x1a\n":
             size = struct.unpack(">II", raw[16:24])
             if size != (16, 16):
                 fail(f"Armor inventory icon must be 16x16: {name}")
@@ -179,7 +179,7 @@ for relative in (
     png_path = ASSETS / relative
     if png_path.exists():
         raw = png_path.read_bytes()
-        if len(raw) >= 24 and raw[:8] == b"\\x89PNG\\r\\n\\x1a\\n":
+        if len(raw) >= 24 and raw[:8] == b"\x89PNG\r\n\x1a\n":
             size = struct.unpack(">II", raw[16:24])
             if size != (64, 32):
                 fail(f"Deep Diver armor atlas must be 64x32: {relative}")

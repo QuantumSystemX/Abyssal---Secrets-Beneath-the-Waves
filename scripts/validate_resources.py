@@ -5,6 +5,7 @@ import json
 import re
 import sys
 import gzip
+import struct
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "src/main/resources"
@@ -147,6 +148,41 @@ else:
     dimension = parsed[dimension_path]
     if not isinstance(dimension.get("type"), str) or not isinstance(dimension.get("generator"), dict):
         fail("Invalid custom dimension definition: abyssal:the_abyss")
+
+
+# Validate PNG signatures and dimensions so broken image payloads cannot pass CI.
+for png_path in ASSETS.rglob("*.png"):
+    try:
+        raw = png_path.read_bytes()
+        if len(raw) < 24 or raw[:8] != b"\\x89PNG\\r\\n\\x1a\\n":
+            fail(f"Invalid PNG file: {png_path.relative_to(ROOT)}")
+            continue
+        width, height = struct.unpack(">II", raw[16:24])
+        if width <= 0 or height <= 0:
+            fail(f"Invalid PNG dimensions: {png_path.relative_to(ROOT)}")
+    except OSError as exc:
+        fail(f"Cannot read PNG {png_path.relative_to(ROOT)}: {exc}")
+
+for name in ("diving_helmet", "diving_chestplate", "diving_leggings", "diving_boots"):
+    png_path = ASSETS / f"textures/item/{name}.png"
+    if png_path.exists():
+        raw = png_path.read_bytes()
+        if len(raw) >= 24 and raw[:8] == b"\\x89PNG\\r\\n\\x1a\\n":
+            size = struct.unpack(">II", raw[16:24])
+            if size != (16, 16):
+                fail(f"Armor inventory icon must be 16x16: {name}")
+
+for relative in (
+    "textures/entity/equipment/humanoid/deep_diver.png",
+    "textures/entity/equipment/humanoid_leggings/deep_diver_leggings.png",
+):
+    png_path = ASSETS / relative
+    if png_path.exists():
+        raw = png_path.read_bytes()
+        if len(raw) >= 24 and raw[:8] == b"\\x89PNG\\r\\n\\x1a\\n":
+            size = struct.unpack(">II", raw[16:24])
+            if size != (64, 32):
+                fail(f"Deep Diver armor atlas must be 64x32: {relative}")
 
 fabric = json.loads((RES / "fabric.mod.json").read_text(encoding="utf-8"))
 for entrypoint in fabric.get("entrypoints", {}).get("main", []):

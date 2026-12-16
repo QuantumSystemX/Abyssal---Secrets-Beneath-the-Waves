@@ -50,7 +50,7 @@ public final class Abyssal implements ModInitializer {
   Item pearl=item("abyssal_pearl",Item::new,new Item.Properties().rarity(Rarity.UNCOMMON));
   Item gel=item("biolume_gel",Item::new,new Item.Properties());
   Item crystal=item("pressure_crystal",Item::new,new Item.Properties().rarity(Rarity.RARE));
-  Item compass=item("echo_compass",Item::new,new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+  Item compass=item("echo_compass",EchoCompassItem::new,new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
   Item tonic=item("deepwater_tonic",Item::new,new Item.Properties().stacksTo(16).component(DataComponents.CONSUMABLE,
    Consumables.defaultDrink()
     .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.WATER_BREATHING,1800,0),1.0F))

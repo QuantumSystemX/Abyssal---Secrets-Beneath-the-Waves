@@ -180,6 +180,15 @@ if biome_tag_path not in parsed or "abyssal:abyssal_depths" not in parsed.get(bi
     fail("The custom Abyss biome must be tagged as a deep ocean for its features and structures.")
 
 
+# Validate the new underwater islands and Water Stone content.
+for feature in ("abyssal_island_core", "luminous_island_patches", "water_stone_ore"):
+    if not (DATA / "worldgen/configured_feature" / f"{feature}.json").exists():
+        fail(f"Missing configured feature: {feature}")
+    if not (DATA / "worldgen/placed_feature" / f"{feature}.json").exists():
+        fail(f"Missing placed feature: {feature}")
+if "water_stone_ore" not in registered_blocks or "water_stone" not in registered_items:
+    fail("Water Stone ore block or drop item is not registered.")
+
 # Validate PNG signatures and dimensions so broken image payloads cannot pass CI.
 for png_path in ASSETS.rglob("*.png"):
     try:

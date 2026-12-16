@@ -3,6 +3,7 @@
   "item.abyssal.abyssal_pearl": "Жемчужина бездны",
   "item.abyssal.biolume_gel": "Биолюминесцентный гель",
   "item.abyssal.pressure_crystal": "Кристалл давления",
+  "item.abyssal.water_stone": "Водный камень",
   "item.abyssal.echo_compass": "Компас эха",
   "item.abyssal.deepwater_tonic": "Глубинный тоник",
   "item.abyssal.diving_helmet": "Шлем глубоководника",
@@ -11,6 +12,7 @@
   "item.abyssal.diving_boots": "Ботинки глубоководника",
   "block.abyssal.abyssal_stone": "Камень бездны",
   "block.abyssal.abyssal_crystal_ore": "Руда кристаллов бездны",
+  "block.abyssal.water_stone_ore": "Руда водного камня",
   "block.abyssal.luminous_prismarine": "Светящийся призмарин",
   "block.abyssal.pressure_vent": "Вентиль давления",
   "advancements.abyssal.into_the_depths.title": "В глубины",
@@ -24,5 +26,5 @@
   "item.abyssal.echo_compass.found": "Сигнал эха обнаружен: X=%1$s Y=%2$s Z=%3$s",
   "item.abyssal.echo_compass.not_found": "Поблизости не обнаружено Забытого святилища.",
   "advancements.abyssal.defeat_watcher.title": "Тишина бездны",
-  "advancements.abyssal.defeat_watcher.description": "Победите Стража бездны в Забытому святилище."
+  "advancements.abyssal.defeat_watcher.description": "Победите Стража бездны в Забытому святилищу."
 }

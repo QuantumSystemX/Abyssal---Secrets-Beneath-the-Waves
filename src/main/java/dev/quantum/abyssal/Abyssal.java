@@ -50,6 +50,7 @@ public final class Abyssal implements ModInitializer {
   Item pearl=item("abyssal_pearl",Item::new,new Item.Properties().rarity(Rarity.UNCOMMON));
   Item gel=item("biolume_gel",Item::new,new Item.Properties());
   Item crystal=item("pressure_crystal",Item::new,new Item.Properties().rarity(Rarity.RARE));
+  Item waterStone=item("water_stone",Item::new,new Item.Properties().rarity(Rarity.UNCOMMON));
   Item compass=item("echo_compass",EchoCompassItem::new,new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
   Item tonic=item("deepwater_tonic",Item::new,new Item.Properties().stacksTo(16).component(DataComponents.CONSUMABLE,
    Consumables.defaultDrink()
@@ -62,10 +63,11 @@ public final class Abyssal implements ModInitializer {
   Item boots=item("diving_boots",Item::new,new Item.Properties().humanoidArmor(AbyssalArmorMaterial.INSTANCE,ArmorType.BOOTS).durability(ArmorType.BOOTS.getDurability(AbyssalArmorMaterial.BASE_DURABILITY)));
   Block stone=block("abyssal_stone",BlockBehaviour.Properties.of().strength(3F,6F).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE));
   Block ore=block("abyssal_crystal_ore",BlockBehaviour.Properties.of().strength(4F,6F).requiresCorrectToolForDrops().sound(SoundType.AMETHYST));
+  Block waterStoneOre=block("water_stone_ore",BlockBehaviour.Properties.of().strength(4.5F,6F).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE));
   Block prismarine=block("luminous_prismarine",BlockBehaviour.Properties.of().strength(2F,6F).lightLevel(s->9).sound(SoundType.AMETHYST));
   Block vent=block("pressure_vent",BlockBehaviour.Properties.of().strength(3.5F,6F).requiresCorrectToolForDrops().sound(SoundType.BASALT));
-  ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(e->{e.accept(shard);e.accept(pearl);e.accept(gel);e.accept(crystal);e.accept(compass);e.accept(tonic);});
-  ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(e->{e.accept(stone);e.accept(ore);e.accept(prismarine);e.accept(vent);});
+  ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(e->{e.accept(shard);e.accept(pearl);e.accept(gel);e.accept(crystal);e.accept(waterStone);e.accept(compass);e.accept(tonic);});
+  ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(e->{e.accept(stone);e.accept(ore);e.accept(waterStoneOre);e.accept(prismarine);e.accept(vent);});
   ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(e->{e.accept(helmet);e.accept(chest);e.accept(legs);e.accept(boots);});
   ServerTickEvents.END_WORLD_TICK.register(world->{for(ServerPlayer player:world.players()){
    boolean fullSet=player.getItemBySlot(EquipmentSlot.HEAD).is(helmet)
@@ -81,6 +83,9 @@ public final class Abyssal implements ModInitializer {
     refresh(player,MobEffects.SLOWNESS);
    }
   }});
+  addOceanFeature("abyssal_island_core");
+  addOceanFeature("luminous_island_patches");
+  addOceanFeature("water_stone_ore");
   addOceanFeature("abyssal_crystal_ore");
   addOceanFeature("abyssal_stone");
   addOceanFeature("luminous_prismarine");

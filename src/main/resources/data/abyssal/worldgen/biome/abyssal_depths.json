@@ -1,0 +1,30 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.35,
+  "downfall": 0.8,
+  "effects": {
+    "fog_color": 1250067,
+    "sky_color": 1250067,
+    "water_color": 263172,
+    "water_fog_color": 197379,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "spawners": {},
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [], [], [], [], [], [],
+    [
+      "abyssal:abyssal_stone",
+      "abyssal:abyssal_crystal_ore",
+      "abyssal:luminous_prismarine",
+      "abyssal:pressure_vent"
+    ],
+    [], [], [], []
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "abyssal:abyssal_shard"
+    },
+    "title": {
+      "translate": "advancements.abyssal.into_the_depths.title"
+    },
+    "description": {
+      "translate": "advancements.abyssal.into_the_depths.description"
+    },
+    "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "find_a_shard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssal:abyssal_shard"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

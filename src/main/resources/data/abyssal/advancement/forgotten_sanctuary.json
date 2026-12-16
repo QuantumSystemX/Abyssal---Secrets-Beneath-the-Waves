@@ -1,0 +1,30 @@
+{
+  "parent": "abyssal:into_the_depths",
+  "display": {
+    "icon": {
+      "id": "abyssal:abyssal_pearl"
+    },
+    "title": {
+      "translate": "advancements.abyssal.forgotten_sanctuary.title"
+    },
+    "description": {
+      "translate": "advancements.abyssal.forgotten_sanctuary.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "find_a_pearl": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "abyssal:abyssal_pearl"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

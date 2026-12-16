@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:potion"
+    },
+    {
+      "item": "abyssal:biolume_gel"
+    },
+    {
+      "item": "abyssal:abyssal_pearl"
+    }
+  ],
+  "result": {
+    "id": "abyssal:deepwater_tonic",
+    "count": 1
+  }
+}

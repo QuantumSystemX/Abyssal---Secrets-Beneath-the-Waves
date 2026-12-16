@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "abyssal:abyssal_stone",
+    "abyssal:abyssal_crystal_ore",
+    "abyssal:luminous_prismarine",
+    "abyssal:pressure_vent"
+  ]
+}

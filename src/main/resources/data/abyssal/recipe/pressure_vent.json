@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "IRI",
+    "RCR",
+    "IRI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:stone"
+    },
+    "C": {
+      "item": "abyssal:pressure_crystal"
+    }
+  },
+  "result": {
+    "id": "abyssal:pressure_vent",
+    "count": 1
+  }
+}
